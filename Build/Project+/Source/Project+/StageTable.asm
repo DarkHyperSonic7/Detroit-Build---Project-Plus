@@ -39,11 +39,10 @@ TABLE_2:
 0x23, | # Dream Land
 
 TABLE_3:
-	byte[28] |
+	byte[25] |
 0x24, | # Peach's Castle
 0x04, | # Metal Cavern
 0x02, | # Delfino's Secret
-0x40, | # Bowser's Keep
 0x0C, | # Yoshi's Island
 0x15, | # Wario Land
 0x20, | # Yoshi's Story
@@ -51,7 +50,6 @@ TABLE_3:
 0x07, | # Rumble Falls
 0x09, | # Hyrule Castle
 0x1F, | # Temple
-0x42, | # Great Fairy Fountain
 0x22, | # Onett
 0x0D, | # Halberd
 0x27, | # Planet Zebes
@@ -65,7 +63,6 @@ TABLE_3:
 0x11, | # Port Town Aero Dive
 0x17, | # Skyworld
 0x1B, | # Shadow Moses Island
-0x41, | # Chaos Angel
 0x01, | # Final Destination
 0x2B  | # Training Room
 
@@ -101,10 +98,14 @@ TABLE_4:
 0x3A  | # Subspace
 
 
-TABLE_5:	# Unused
+TABLE_5:
+	byte[3] |
+0x40, | # Bowser's Keep
+0x41, | # Chaos Angel
+0x42, | # Great Fairy Fountain
 
 TABLE_STAGES:
-	half[67] |
+	half[65] |
 0x0101, 0x0202, 0x0303, 0x0404,  | # Battlefield, Final_Destination, Delfino_Secret, Luigis_Mansion
 0x0505, 0x0606, 0x0707, 0x0808,  | # Metal_Cavern, Bowser_Castle, Kongo_Jungle, Rumble_Falls
 0x0909, 0x330A, 0x492C, 0x0C0C,  | # Temple_of_Time, Hyrule_Castle, Ceres_Space_Colony, Frigate_Husk
@@ -112,7 +113,7 @@ TABLE_STAGES:
 0x1511, 0x1612, 0x1713, 0x1814,  | # Spear_Pillar, Port_Town, Infinite_Glacier, Flat_Zone
 0x1915, 0x1C16, 0x1D17, 0x1E18,  | # Castle_Siege, Wario_Land, Distant_Planet, Skyworld
 0x1F19, 0x201A, 0x211B, 0x221C,  | # Fountain_of_Dreams, Fourside, Smashville, Shadow_Moses
-0x231D, 0x241E, 0x4326, 0x2932,  | # Green_Hill_Zone, PictoChat, Sky_Sanctuary, Temple
+0x231D, 0x241E, 0x4326, 0x2932,  | # Green_Hill_Zone, PictoChat, Sky_Sanctuary, Hyrule_Temple
 0x2A33, 0x472A, 0x2C35, 0x2D36,  | # Yoshis_Story, Golden_Temple, Onett, Dream_Land
 0x2F37, 0x3038, 0x3139, 0x323A,  | # Peach_Castle, Corneria, Big_Blue, Planet_Zebes
 0x2E3B, 0xFF64, 0xFF64, 0x373C,  | # Pokemon_Stadium_2, NOTHING, NOTHING, Training
@@ -120,15 +121,15 @@ TABLE_STAGES:
 0x4427, 0x4528, 0x4629, 0x2B34,  | # Dead_Line, Dinosaur_Land, Minecart_Madness, Jungle_Japes
 0x482B, 0x0B0B, 0x4A2D, 0x4B2E,  | # Bell_Tower, Norfair, Cookie_Country, Venus_Lighthouse
 0x4C2F, 0x4D30, 0x4E31, 0x4F3D,  | # Mushroom_Kingdom, WarioWare, Subspace, Rainbow_Cruise
-0x503E, 0x513F, 0x5240, 0x5341,  | # Poke_Floats, Pirate_Ship, Venom, Mushroom_Kingdom_II
-0x5442, 0x5543, 0x5644 # Bowsers_Keep, Chaos_Angel, Great_Fairy_Fountain
+0x503E, 0x513F, 0x5240, 0x5341,  | # Poke_Floats, Pirate_Ship, Venom, Bowsers_Keep
+0x5420 # Chaos_Angel
 
 SkipStageTables:
 .RESET
 
 byte 09 @ $806B929C # Page 1
 byte 09 @ $806B92A4 # Page 2
-byte 28 @ $80496002 # Page 3
+byte 25 @ $80496002 # Page 3
 byte 28 @ $80496003 # Page 4
-byte 00 @ $80496004 # Page 5 (Unused)
+byte 03 @ $80496004 # Page 5
 byte 65 @ $800AF673 # Stage Count
